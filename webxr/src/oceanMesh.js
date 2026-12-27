@@ -27,14 +27,14 @@ struct OceanEval {
 };
 
 OceanEval evaluate_ocean_3d(float world_x, float world_z, float t) {
-  float bx = world_x * u_break_dir;
+  float dist_x = abs(world_x);
   float steep = max(u_steepness, 0.8);
   float size_stretch = clamp(u_base_height / 2.65, 0.78, 1.80);
 
   // Living uneven 3D offshore ocean surface: 3 non-harmonic cross-swells & wind-ribs
-  float ph1 = world_z * 0.092 + bx * 0.024 - t * 0.84;
-  float ph2 = world_z * 0.168 - bx * 0.088 - t * 1.24;
-  float ph3 = world_z * 0.285 + bx * 0.145 + t * 1.62;
+  float ph1 = world_z * 0.092 + world_x * 0.024 - t * 0.84;
+  float ph2 = world_z * 0.168 - world_x * 0.088 - t * 1.24;
+  float ph3 = world_z * 0.285 + world_x * 0.145 + t * 1.62;
   float h =
     sin(ph1) * u_swell_amps.x +
     sin(ph2) * u_swell_amps.y +
@@ -49,8 +49,11 @@ OceanEval evaluate_ocean_3d(float world_x, float world_z, float t) {
     float age = mod(t - fi * u_wave_spacing, u_set_period);
     float z_crest = u_z_spawn + age * u_wave_speed;
 
-    float crest_wobble = sin(bx * 0.055 - t * 0.42 + fi * 1.7) * 0.75;
-    float wrap_offset = clamp((bx - (u_reef_origin.x - 10.0)) * 0.042, -4.5, 4.5) + crest_wobble;
+    float dz_af = z_crest - u_reef_origin.y;
+    float half_spread = max(0.0, dz_af / (u_reef_slope * 1.15));
+
+    float crest_wobble = sin(world_x * 0.055 - t * 0.42 + fi * 1.7) * 0.72;
+    float wrap_offset = clamp((half_spread - dist_x) * 0.038, -4.5, 4.5) + crest_wobble;
     float local_z_crest = z_crest - wrap_offset;
     float u = world_z - local_z_crest;
 
@@ -65,17 +68,16 @@ OceanEval evaluate_ocean_3d(float world_x, float world_z, float t) {
       continue;
     }
 
-    float bx_peel = (u_reef_origin.x - 5.0) - (z_crest - u_reef_origin.y) / u_reef_slope;
-    float shoal = smoothstep(-34.0, 12.0, z_crest - u_reef_origin.y);
+    float shoal = smoothstep(-34.0, 12.0, dz_af);
 
-    float p = bx - bx_peel;
-    float crest_spill = smoothstep(-2.6, 7.5, p) * shoal;
+    float p = half_spread - dist_x;
+    float crest_spill = smoothstep(-2.4, 7.2, p) * shoal;
     float pocket = exp(-pow((p + 4.5) / (14.5 * size_stretch), 2.0)) * shoal;
-    float shoulder_env = smoothstep(-128.0, -18.0, p);
+    float shoulder_env = smoothstep(-124.0, -16.0, p);
 
-    float section_pulse = 1.0 + 0.11 * sin(bx * 0.095 - t * 0.65 + fi * 2.1) * shoal;
+    float section_pulse = 1.0 + 0.11 * sin(world_x * 0.095 - t * 0.65 + fi * 2.1) * shoal;
     float line_amp = mix(0.54, 1.0, shoulder_env) * section_pulse;
-    line_amp += 0.17 * pocket;
+    line_amp += 0.18 * pocket;
     line_amp = mix(line_amp, 0.80, crest_spill * 0.62);
     float wave_amp = u_base_height * mix(0.52, 1.0, shoal) * line_amp * life_env;
 
@@ -87,15 +89,15 @@ OceanEval evaluate_ocean_3d(float world_x, float world_z, float t) {
     float crest_bell = exp(-pow(u / width, 2.0));
     float trough_depth = 0.21 * clamp(steep, 1.0, 1.45);
     float trough = -trough_depth * shoal * exp(-pow((u - 1.45 * w_front) / (0.94 * w_front), 2.0));
-    float peak_lift = (0.11 * steep) * pocket * exp(-pow((u - 0.24 * size_stretch) / (2.1 * size_stretch / steep), 2.0));
-    float face_rib = sin(bx * 0.24 - u * 0.36 + t * 1.4) * 0.055 * crest_bell * shoal;
+    float peak_lift = (0.12 * steep) * pocket * exp(-pow((u - 0.24 * size_stretch) / (2.1 * size_stretch / steep), 2.0));
+    float face_rib = sin(world_x * 0.24 - u * 0.36 + t * 1.4) * 0.055 * crest_bell * shoal;
 
     h += wave_amp * (crest_bell + trough + peak_lift) + face_rib;
     dz_total += crest_bell * shoal * life_env * 0.45 * clamp(wave_amp / 2.65, 0.5, 1.65);
 
     float foam_width = (1.38 * size_stretch) / sqrt(steep);
     float top_band = exp(-pow((u - 0.36 * size_stretch / steep) / foam_width, 2.0));
-    float spill_foam = smoothstep(-5.0, 2.0, p) * (1.0 - smoothstep(13.0, 36.0, p)) * top_band * shoal * 0.88;
+    float spill_foam = smoothstep(-4.8, 2.0, p) * (1.0 - smoothstep(14.0, 38.0, p)) * top_band * shoal * 0.88;
     float trail_lace = crest_spill * exp(-pow((u - 1.08 * size_stretch / steep) / (foam_width * 1.25), 2.0)) * 0.44;
     foam = max(foam, max(spill_foam, trail_lace) * life_env);
 
@@ -195,11 +197,12 @@ void main() {
   float ndotv = clamp(dot(N_rip, V), 0.0, 1.0);
   float fresnel = 0.022 + 0.978 * pow(1.0 - ndotv, 4.5);
 
-  // Subtle sunlit coastal sand/reef shelf glow on the inside headland edge + deep sapphire offshore
-  float bx = v_world_pos.x * u_break_dir;
-  float bx_shelf = (u_reef_origin.x - 4.0) - (v_world_pos.z - u_reef_origin.y) / u_reef_slope;
-  float shelf_mask = smoothstep(-26.0, 14.0, bx - bx_shelf) * smoothstep(-30.0, 20.0, v_world_pos.z - u_reef_origin.y);
-  float seabed_depth = mix(14.0, 2.2, shelf_mask) + max(v_wave_height, 0.0) * 0.65;
+  // Submerged triangular A-frame sandbar shallowest at x = 0, dropping off to deep electric sapphire on both flanks
+  float dz_bed = v_world_pos.z - u_reef_origin.y;
+  float half_spread_bed = max(0.0, dz_bed / (u_reef_slope * 1.15));
+  float across_bed = (half_spread_bed + 6.0) - abs(v_world_pos.x);
+  float shelf_mask = smoothstep(-26.0, 14.0, across_bed) * smoothstep(-30.0, 20.0, dz_bed);
+  float seabed_depth = mix(14.5, 2.1, shelf_mask) + max(v_wave_height, 0.0) * 0.65;
 
   vec2 bed_p = p + N_rip.xz * min(seabed_depth * 0.32, 1.5);
   float bed_var = texture2D(u_normal_map, rot2(bed_p, 0.85, 0.52) * 0.048).r;

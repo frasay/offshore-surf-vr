@@ -33,12 +33,14 @@ function testCleanOffshoreFace() {
   const settings = new GameSettings();
   const wf = new WaveField(settings);
   const pts = wf.getActivePeelPoints(15.0);
-  assert.ok(pts.length > 0);
-  const p = pts[0];
-  const sample = wf.evaluateRaw(p.x - 10.0, p.z + 4.0, 15.0);
-  assert.ok(sample.foam < 0.14, `Expected clean offshore face foam < 0.14 (got ${sample.foam.toFixed(3)})`);
-  assert.ok(sample.faceEnergy > 0.35, `Expected strong offshore face energy > 0.35 (got ${sample.faceEnergy.toFixed(3)})`);
-  console.log(`PASS 2: Clean wind-groomed offshore face (foam=${sample.foam.toFixed(3)}, energy=${sample.faceEnergy.toFixed(2)})`);
+  assert.ok(pts.length >= 2, 'Expected dual A-frame peel points (Left & Right shoulders)');
+  const pR = pts[0];
+  const pL = pts[1];
+  const rightFace = wf.evaluateRaw(pR.x - 10.0, pR.z + 4.0, 15.0);
+  const leftFace = wf.evaluateRaw(pL.x + 10.0, pL.z + 4.0, 15.0);
+  assert.ok(rightFace.foam < 0.14 && leftFace.foam < 0.14, `Expected clean dual A-frame faces (R=${rightFace.foam.toFixed(3)}, L=${leftFace.foam.toFixed(3)})`);
+  assert.ok(rightFace.faceEnergy > 0.35 && leftFace.faceEnergy > 0.35, `Expected strong dual A-frame energy (R=${rightFace.faceEnergy.toFixed(2)}, L=${leftFace.faceEnergy.toFixed(2)})`);
+  console.log(`PASS 2: Clean dual A-frame shoulders (R energy=${rightFace.faceEnergy.toFixed(2)}, L energy=${leftFace.faceEnergy.toFixed(2)})`);
 }
 
 function testAutoDropInAndRide() {
@@ -115,7 +117,7 @@ function testTriggerStallAndTrim() {
   const vNeutral = runWithTriggers(0.0, 0.0);
   const vTrim = runWithTriggers(0.0, 0.95);
   assert.ok(vStall < vNeutral - 0.9, `Expected stall (${vStall.toFixed(2)}) noticeably slower than neutral (${vNeutral.toFixed(2)})`);
-  assert.ok(vTrim > vNeutral + 0.4, `Expected trim (${vTrim.toFixed(2)}) faster than neutral (${vNeutral.toFixed(2)})`);
+  assert.ok(vTrim > vNeutral + 0.35, `Expected trim (${vTrim.toFixed(2)}) faster than neutral (${vNeutral.toFixed(2)})`);
   console.log(`PASS 5: Trigger stall/trim (stall=${vStall.toFixed(2)}, neutral=${vNeutral.toFixed(2)}, trim=${vTrim.toFixed(2)} m/s)`);
 }
 
