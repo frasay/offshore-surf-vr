@@ -3,345 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Offshore — SURF VR | 1970s Sun-Drenched Point-Break WebXR Surf</title>
+  <title>Offshore — SURF VR | A-Frame Sandbar WebXR Surf</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@1,9..144,100,1,900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600;800&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --os-navy: #07223a;
-      --os-cobalt: #0d5891;
-      --os-cerulean: #2d9cdb;
-      --os-jade: #22b8a0;
-      --os-coral: #e8522e;
-      --os-gold: #f2b830;
-      --os-paper: #fcfaf4;
-      --os-ink: #0a1f33;
+      --cream: #f4e7ce;
+      --stock: #faf1de;
+      --ink: #1f1510;
+      --umber: #5a4638;
+      --kelp: #3b6e4c;
+      --break-primary: #185e7a;
+      --break-secondary: #2f827c;
+      --break-kelp: #3b6e4c;
+      --break-sun: #f2bc38;
+      --break-sky: #9ec9d4;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--os-navy);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--os-paper);
+      background: #1b2a2e;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
     canvas { display: block; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Sunlit coastal backdrop veil over live WebGL offshore ocean */
+    /* Warm translucent sunlit veil over the live 3D WebGL ocean */
     #overlay {
       position: fixed;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 20;
       background:
-        radial-gradient(ellipse 80% 55% at 25% 18%, rgba(255, 240, 200, 0.24), transparent 62%),
-        radial-gradient(ellipse 95% 80% at 50% 100%, rgba(13, 88, 145, 0.50), rgba(7, 34, 58, 0.78));
-      backdrop-filter: blur(6px) saturate(1.14);
-      -webkit-backdrop-filter: blur(6px) saturate(1.14);
+        radial-gradient(ellipse 85% 60% at 50% 18%, rgba(232, 163, 23, 0.22), transparent 65%),
+        rgba(31, 21, 16, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow-y: auto;
     }
     #overlay.hidden { display: none; }
 
-    /* Classic 1970s Surf Magazine Cover Shell (Surfer / Tracks golden-era editorial border) */
-    .mag-cover {
-      position: relative;
-      max-width: 670px;
+    /* 1970s Sun-Funk Surf-Film Vinyl Sleeve Jacket */
+    .vinyl-jacket {
       width: 100%;
-      text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--os-paper);
-      box-shadow:
-        0 34px 86px rgba(3, 14, 24, 0.62),
-        0 0 0 1px rgba(10, 31, 51, 0.25);
-    }
-
-    .mag-inner {
-      position: relative;
-      padding: 18px 28px 22px;
-      border-radius: 5px;
-      background: linear-gradient(
-        180deg,
-        rgba(9, 44, 76, 0.88) 0%,
-        rgba(8, 34, 58, 0.92) 58%,
-        rgba(6, 24, 42, 0.96) 100%
-      );
-      border: 2px solid var(--os-ink);
+      max-width: 648px;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 var(--ink);
       overflow: hidden;
+      text-align: center;
     }
 
-    /* Vintage magazine issue metadata header bar */
-    .mag-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Bold 70s Anime Cel-Art Sun & 3-Layer Wave Ribbons Banner */
+    .cel-banner {
+      position: relative;
+      height: 146px;
+      border-bottom: 2.5px solid var(--ink);
+      overflow: hidden;
+      background: var(--break-sky);
+    }
+    .cel-banner svg { width: 100%; height: 100%; display: block; }
+    .sleeve-edition {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: var(--stock);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--os-paper);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 1.5px solid rgba(252, 250, 244, 0.26);
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .mag-meta .issue-pill {
-      background: var(--os-coral);
-      color: var(--os-paper);
-      padding: 2px 8px;
-      border-radius: 2px;
-      letter-spacing: 0.16em;
-    }
-
-    /* Monumental 1970s Surf Magazine Masthead */
-    .masthead-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 10px;
+    .sleeve-board {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--ink);
+      color: var(--break-sun);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .masthead-kicker {
-      font-family: 'Playfair Display', Georgia, serif;
+    .jacket-body {
+      padding: 16px 24px 18px;
+    }
+
+    /* Groovy 1970s Swash Serif Title (Flat Pigment + Espresso Outline + Hard Print Shadow) */
+    h1.groovy-title {
+      font-family: "Fraunces", "Playfair Display", Georgia, serif;
       font-style: italic;
-      font-size: 13.5px;
-      letter-spacing: 0.06em;
-      color: var(--os-gold);
-      margin-bottom: 2px;
-    }
-
-    h1.masthead {
-      font-family: 'Archivo Black', Impact, 'Arial Black', sans-serif;
-      font-size: clamp(56px, 11.8vw, 96px);
-      line-height: 0.90;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      padding: 2px 8px 6px;
-      background: linear-gradient(
-        180deg,
-        #ffffff 0%,
-        #fcfaf4 38%,
-        #ffe08a 74%,
-        #f2b830 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0 2px 0 #e8522e)
-        drop-shadow(4px 5px 0 #0d5891)
-        drop-shadow(7px 9px 0 #061829);
+      font-weight: 900;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-size: clamp(38px, 7.6vw, 66px);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      max-width: 100%;
+      color: var(--break-sun);
+      -webkit-text-stroke: 2.2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0 var(--break-primary), 6px 6px 0 var(--ink);
+      margin-bottom: 9px;
       user-select: none;
     }
 
-    /* Editorial cover feature callout strip */
-    .cover-lines {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 16px;
-      margin: 4px 0 12px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(252, 250, 244, 0.88);
-    }
-    .cover-lines span::before {
-      content: '■';
-      color: var(--os-coral);
-      margin-right: 6px;
-      font-size: 8px;
-      vertical-align: 1px;
-    }
-    .cover-lines span:nth-child(2)::before { color: var(--os-gold); }
-    .cover-lines span:nth-child(3)::before { color: var(--os-jade); }
-
-    /* Cutting-edge 1980s SURF VR chrome sub-logo */
-    .logo-80s {
+    /* Retro SURF VR Vinyl Label Stamp */
+    .surf-vr-stamp {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 6px 22px;
+      gap: 12px;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(13, 62, 102, 0.96) 0%, rgba(6, 26, 46, 0.98) 100%);
-      border: 1.5px solid rgba(45, 156, 219, 0.65);
-      box-shadow:
-        0 0 20px rgba(45, 156, 219, 0.28),
-        0 6px 16px rgba(0, 0, 0, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30);
-      margin-bottom: 14px;
+      padding: 4px 17px;
+      margin-bottom: 10px;
     }
-    .logo-80s .bars {
-      display: flex;
-      flex-direction: column;
-      gap: 2.5px;
-      width: 24px;
+    .stripes { display: flex; gap: 3px; }
+    .stripes i {
+      display: block;
+      width: 6px;
+      height: 10px;
+      border-radius: 2px;
+      transform: skewX(-16deg);
     }
-    .logo-80s .bars i { display: block; height: 2px; border-radius: 2px; }
-    .logo-80s .bars i:nth-child(1) { background: linear-gradient(90deg, transparent, var(--os-cerulean)); }
-    .logo-80s .bars i:nth-child(2) { background: linear-gradient(90deg, transparent, var(--os-gold)); width: 82%; align-self: flex-end; }
-    .logo-80s .bars i:nth-child(3) { background: linear-gradient(90deg, transparent, var(--os-coral)); width: 64%; align-self: flex-end; }
-    .logo-80s .bars.right i:nth-child(1) { background: linear-gradient(90deg, var(--os-cerulean), transparent); }
-    .logo-80s .bars.right i:nth-child(2) { background: linear-gradient(90deg, var(--os-gold), transparent); align-self: flex-start; }
-    .logo-80s .bars.right i:nth-child(3) { background: linear-gradient(90deg, var(--os-coral), transparent); align-self: flex-start; }
-
-    .logo-80s span {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.48em;
-      padding-left: 0.48em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #c6ecff 52%, #2d9cdb 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .surf-vr-stamp span {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
     }
 
     p.tagline {
-      max-width: 490px;
-      margin: 0 auto 12px;
-      font-size: 13.8px;
-      line-height: 1.52;
-      color: rgba(252, 250, 244, 0.86);
+      max-width: 500px;
+      margin: 0 auto 10px;
+      font-size: 13.4px;
+      line-height: 1.48;
+      color: #3a2d24;
     }
 
     .vr-status {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #6ce5c8;
-      margin-bottom: 14px;
-      min-height: 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--break-primary);
+      margin-bottom: 11px;
+      min-height: 17px;
     }
 
     .actions {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      max-width: 430px;
-      margin: 0 auto 14px;
+      gap: 9px;
+      max-width: 410px;
+      margin: 0 auto 12px;
+    }
+    button.primary, button.secondary {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.13s var(--ease), box-shadow 0.13s var(--ease);
     }
     button.primary {
-      background: linear-gradient(135deg, var(--os-gold) 0%, var(--os-coral) 62%, #c43a1a 100%);
-      color: #14100b;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 14.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      border-radius: 8px;
-      padding: 15px 22px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(232, 82, 46, 0.38);
-      transition: transform 0.13s ease, filter 0.13s ease;
+      background: var(--break-primary);
+      color: var(--stock);
     }
-    button.primary:hover:not(:disabled) { transform: translateY(-1.5px); filter: brightness(1.06); }
-    button.primary:disabled { opacity: 0.40; filter: saturate(0.45); cursor: not-allowed; box-shadow: none; }
-
     button.secondary {
-      background: rgba(45, 156, 219, 0.16);
-      color: var(--os-paper);
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 13.5px;
-      letter-spacing: 0.04em;
-      border: 1.5px solid rgba(252, 250, 244, 0.34);
-      border-radius: 8px;
-      padding: 12px 18px;
-      cursor: pointer;
-      transition: background 0.13s ease, border-color 0.13s ease;
+      background: var(--stock);
+      color: var(--ink);
     }
-    button.secondary:hover { background: rgba(45, 156, 219, 0.28); border-color: var(--os-gold); }
+    button.primary:hover:not(:disabled), button.secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    button.primary:active:not(:disabled), button.secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    button.primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
 
     .audio-pills {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 13px;
     }
     .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(13, 88, 145, 0.42);
-      color: var(--os-paper);
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border: 1px solid rgba(252, 250, 244, 0.30);
+      background: var(--stock);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 5px 13px;
+      box-shadow: 2px 2px 0 var(--ink);
       cursor: pointer;
-      transition: background 0.13s ease, border-color 0.13s ease;
+      transition: transform 0.12s var(--ease);
     }
     .pill-btn::before {
-      content: '';
-      width: 7px;
-      height: 7px;
+      content: "";
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #42e3b8;
-      box-shadow: 0 0 8px rgba(66, 227, 184, 0.85);
+      background: var(--kelp);
+      border: 1.5px solid var(--ink);
     }
-    .pill-btn.is-off {
-      color: rgba(252, 250, 244, 0.50);
-      border-color: rgba(252, 250, 244, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-    }
-    .pill-btn.is-off::before { background: rgba(252, 250, 244, 0.28); box-shadow: none; }
-    .pill-btn:hover { border-color: var(--os-gold); }
+    .pill-btn.is-off { opacity: 0.52; }
+    .pill-btn.is-off::before { background: transparent; }
+    .pill-btn:hover { transform: translate(-1px, -1px); }
 
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      padding-top: 14px;
-      border-top: 1.5px solid rgba(252, 250, 244, 0.18);
+      padding-top: 12px;
+      border-top: 2px dashed rgba(31, 21, 16, 0.28);
       text-align: left;
     }
     .ctrl-col h3 {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--os-gold);
-      margin-bottom: 4px;
+      color: var(--break-primary);
+      margin-bottom: 3px;
     }
     .ctrl-col p {
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: rgba(252, 250, 244, 0.78);
+      font-size: 11.2px;
+      line-height: 1.42;
+      color: var(--umber);
     }
     .key-strip {
-      margin-top: 10px;
-      font-size: 11px;
-      color: rgba(252, 250, 244, 0.56);
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: var(--umber);
     }
     .key-strip code {
       display: inline-block;
       padding: 1px 5px;
       margin: 0 2px;
-      border-radius: 3px;
-      background: rgba(252, 250, 244, 0.12);
-      border: 1px solid rgba(252, 250, 244, 0.20);
-      color: var(--os-paper);
-      font-family: ui-monospace, Menlo, monospace;
-      font-size: 10.5px;
+      border-radius: 4px;
+      background: var(--stock);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
     }
+
+    @keyframes celFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .cel-float { animation: celFloat 6.5s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .cel-float { animation: none; } }
 
     @media (max-width: 560px) {
-      .mag-inner { padding: 16px 16px 18px; }
-      .controls-grid { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+      .cel-banner { height: 116px; }
+      .jacket-body { padding: 14px 16px 16px; }
+      .controls-grid { grid-template-columns: 1fr; text-align: center; gap: 8px; }
     }
 
+    /* Matching 70s Sun-Funk Floating Desktop Controls */
     #floating-bar {
       position: fixed;
       top: 14px;
@@ -354,20 +316,25 @@
     }
     #floating-bar.visible { display: flex; }
     .mini-btn {
-      background: rgba(7, 34, 58, 0.82);
-      color: var(--os-paper);
-      font-family: 'Inter', sans-serif;
-      border: 1px solid rgba(252, 250, 244, 0.30);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      border: 2px solid var(--ink);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 3px 3px 0 var(--ink);
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.12s var(--ease), background 0.12s ease;
     }
-    .mini-btn:hover { background: rgba(13, 88, 145, 0.85); border-color: var(--os-gold); }
+    .mini-btn:hover {
+      background: var(--break-sun);
+      transform: translate(-1px, -1px);
+    }
 
+    /* Matching 70s Sun-Funk Touch Carve Pad */
     #touch-controls {
       position: fixed;
       left: 50%;
@@ -385,69 +352,79 @@
     #carve-pad {
       position: relative;
       width: min(320px, 84vw);
-      height: 58px;
-      background: rgba(7, 34, 58, 0.84);
-      border: 1.5px solid rgba(45, 156, 219, 0.60);
+      height: 56px;
+      background: var(--cream);
+      border: 2.5px solid var(--ink);
       border-radius: 30px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
-      backdrop-filter: blur(8px);
+      box-shadow: 5px 5px 0 var(--ink);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 18px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--os-paper);
+      color: var(--ink);
     }
     #carve-knob {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--os-gold), var(--os-coral));
-      border: 2.5px solid var(--os-paper);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      background: var(--break-primary);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
       pointer-events: none;
     }
   </style>
 </head>
 <body>
   <div id="overlay">
-    <div class="mag-cover">
-      <div class="mag-inner">
-        <div class="mag-meta">
-          <span>VOL. 17 · NO. 4</span>
-          <span class="issue-pill">SPECIAL OFFSHORE ISSUE</span>
-          <span>EST. 1976 · 75¢</span>
+    <div class="vinyl-jacket">
+      <div class="cel-banner">
+        <span class="sleeve-edition mono">SIDE B · NO. 03</span>
+        <span class="sleeve-board mono">6'1" A-FRAME THRUSTER</span>
+        <svg viewBox="0 0 650 146" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="0" y="0" width="650" height="146" fill="#9ec9d4"/>
+          <polygon points="150,0 265,0 385,146 245,146" fill="#faf1de" opacity="0.42"/>
+          <polygon points="340,0 415,0 535,146 445,146" fill="#faf1de" opacity="0.28"/>
+          <g class="cel-float">
+            <circle cx="325" cy="82" r="52" fill="#185e7a" stroke="#1f1510" stroke-width="2.6"/>
+            <circle cx="325" cy="82" r="34" fill="#f2bc38" stroke="#1f1510" stroke-width="2.2"/>
+            <circle cx="325" cy="82" r="16" fill="#faf1de"/>
+          </g>
+          <path d="M-10 100 C95 74, 205 120, 330 92 C455 66, 555 112, 660 88 L660 156 L-10 156 Z" fill="#2f827c" stroke="#1f1510" stroke-width="2.6"/>
+          <path d="M-10 116 C110 96, 225 134, 355 110 C475 88, 575 126, 660 108 L660 156 L-10 156 Z" fill="#3b6e4c" stroke="#1f1510" stroke-width="2.4"/>
+          <path d="M-10 132 C130 118, 260 142, 410 126 C520 114, 595 136, 660 128 L660 156 L-10 156 Z" fill="#185e7a" stroke="#1f1510" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <div class="jacket-body">
+        <h1 class="groovy-title">Offshore</h1>
+        <div class="surf-vr-stamp mono">
+          <div class="stripes">
+            <i style="background:#185e7a"></i>
+            <i style="background:#f2bc38"></i>
+            <i style="background:#3b6e4c"></i>
+          </div>
+          <span>SURF VR</span>
+          <div class="stripes">
+            <i style="background:#3b6e4c"></i>
+            <i style="background:#f2bc38"></i>
+            <i style="background:#185e7a"></i>
+          </div>
         </div>
 
-        <div class="masthead-wrap">
-          <div class="masthead-kicker">Beyond the Mainland · Crisp Offshore Winds</div>
-          <h1 class="masthead">OFFSHORE</h1>
-          <div class="cover-lines">
-            <span>6'1" Thruster Test</span>
-            <span>Live 3-Swell Face</span>
-            <span>Rhodes Funk Groove</span>
-          </div>
-          <div class="logo-80s">
-            <div class="bars"><i></i><i></i><i></i></div>
-            <span>SURF VR</span>
-            <div class="bars right"><i></i><i></i><i></i></div>
-          </div>
-        </div>
+        <p class="tagline">Pick Left or Right on every wave off a submerged A-frame sandbar peak groomed by crisp offshore winds & 1970s Rhodes funk.</p>
 
-        <p class="tagline">
-          Carve fast, wind-groomed headland walls over living 3-swell cross-ribs on a razor-sharp 6'1" thruster, throwing feathered spray back into the afternoon sun.
-        </p>
-
-        <div id="vr-status" class="vr-status">Checking WebXR headset support…</div>
+        <div id="vr-status" class="vr-status mono">Checking WebXR headset support…</div>
 
         <div class="actions">
-          <button id="btn-enter-vr" class="primary" disabled>Enter VR</button>
+          <button id="btn-enter-vr" class="primary" disabled>Enter VR →</button>
           <button id="btn-desktop" class="secondary">Play on Desktop / Tablet</button>
         </div>
 
@@ -458,20 +435,20 @@
 
         <div class="controls-grid">
           <div class="ctrl-col">
-            <h3>Carve &amp; Pump</h3>
-            <p>Tilt arms rail-to-rail — smooth S-turns build real thruster drive.</p>
+            <h3>Pick Left or Right</h3>
+            <p>Tilt arms at takeoff to drop either shoulder of the A-frame peak.</p>
           </div>
           <div class="ctrl-col">
-            <h3>Stall &amp; Trim</h3>
-            <p>Left Trigger stalls tail. Right Trigger trims down the line.</p>
+            <h3>Stall & Trim</h3>
+            <p>Left Trigger stalls tail. Right Trigger trims for fast offshore glide.</p>
           </div>
           <div class="ctrl-col">
-            <h3>Lineup &amp; Menu</h3>
-            <p>A / X resets out back. Left Stick opens Settings.</p>
+            <h3>Lineup & Menu</h3>
+            <p>A / X resets to the peak. Left Stick opens Settings (Swell, Song).</p>
           </div>
         </div>
 
-        <div class="key-strip">
+        <div class="key-strip mono">
           Desktop: <code>A/D</code> carve · <code>S/W</code> stall/trim · <code>1</code> swell · <code>J</code> song · <code>N</code> sound · <code>R</code> reset · <code>M</code> menu
         </div>
       </div>
